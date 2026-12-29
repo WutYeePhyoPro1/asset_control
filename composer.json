@@ -9,6 +9,7 @@
         "laravel/framework": "^10.10",
         "laravel/ui": "^4.2",
         "maatwebsite/excel": "^3.1",
+        "pro1/ums-integration": "dev-master",
         "spatie/laravel-permission": "^6.25"
     },
     "require-dev": {
@@ -69,5 +70,10 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [{
+        "name": "ums-integration",
+        "type": "vcs",
+        "url": "git@github.com:WutYeePhyoPro1/ums-integration.git"
+    }]
 }

@@ -9,7 +9,7 @@ class UserGuideTest extends TestCase
 {
     public function test_user_guide_opens_the_asset_control_pdf_inline(): void
     {
-        $user = new User(['emp_code' => 'guide-test']);
+        $user = new User(['emp_code' => 'guide-test', 'status' => '1']);
         $user->id = 1;
 
         $response = $this->actingAs($user)->get(route('user-guide'));

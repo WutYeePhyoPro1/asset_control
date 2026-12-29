@@ -46,21 +46,13 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
-    // public function username(){
-    //     return 'emp_code';
-    // }
-
     public function login(Request $request)
     {
-            // dd('hi');
         $credentials = $request->validate([
-            'emp_code' => 'required',
-            'password' => 'required',
+            'emp_code' => 'required|string',
+            'password' => 'required|string',
         ]);
 
-        
-        // login user က user table ထဲမှာရှိပြီး model_has_roles table ထဲမှာ role assign လုပ်ထားရမယ်။ role မရှိရင် login မလုပ်နိုင်ဘူး။
-        
         $user = User::where('emp_code', $credentials['emp_code'])
             ->whereHas('roles', function ($query) {
                 $query->where('guard_name', 'web');
@@ -68,16 +60,14 @@ class LoginController extends Controller
             ->first();
 
         if ($user && Hash::check($credentials['password'], $user->password)) {
-            Auth::login($user, $request->boolean('remember'));
-
-            // dd($user->status==1);
-            if ($user->status == '1') {
-                return redirect('/home');
-            } else {
-                // dd('hi');
-                Auth::logout();
+            if ((string) $user->status !== '1') {
                 return redirect()->back()->with('error', 'Your account is inactive.');
             }
+
+            Auth::login($user, $request->boolean('remember'));
+            $request->session()->regenerate();
+
+            return redirect('/home');
         }
 
         return redirect()->back()
